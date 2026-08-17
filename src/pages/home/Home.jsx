@@ -42,6 +42,7 @@ import {
   SiDocker,
   SiNginx,
 } from "react-icons/si";
+import { motion, AnimatePresence } from "framer-motion";
 import { fetchProjects } from "../../lib/projects";
 import { fetchSiteContent } from "../../lib/siteContent";
 import { useLang } from "../../i18n/LanguageContext";
@@ -64,6 +65,38 @@ import "../../components/ui/Glass.css";
 import { PortfolioSkeleton } from "../../components/ui/Skeleton";
 import Seo from "../../components/seo/Seo";
 import { organizationJsonLd, websiteJsonLd } from "../../lib/seo";
+
+// Fluid, hardware-accelerated cubic bezier easing
+const ease = [0.16, 1, 0.3, 1];
+
+const containerVariants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.08,
+      delayChildren: 0.05,
+    },
+  },
+};
+
+const itemVariants = {
+  hidden: { opacity: 0, y: 18 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.55, ease },
+  },
+};
+
+const sectionHeaderVariants = {
+  hidden: { opacity: 0, y: 20 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.6, ease },
+  },
+};
 
 /** Texnologiyalar ro'yxati */
 const techCategories = [
@@ -207,72 +240,133 @@ function Home() {
 
       {/* HERO SECTION */}
       <section className="hero" id="home">
-        <div className="container hero-inner">
-          <div className="condition">
+        <motion.div
+          className="container hero-inner"
+          variants={containerVariants}
+          initial="hidden"
+          animate="visible"
+        >
+          <motion.div className="condition" variants={itemVariants}>
             <span className="pulse-dot" />
             <p>{hero.badge}</p>
-          </div>
+          </motion.div>
 
-          <div className="hero-logo-container">
+          <motion.div
+            className="hero-logo-container"
+            variants={itemVariants}
+            whileHover={{ scale: 1.02 }}
+            transition={{ duration: 0.2 }}
+          >
             <img
               src={isDark ? "/innovex-logo-dark.png" : "/innovex-logo-light.png"}
               alt="INNOVEX"
               className="hero-logo-img"
             />
-          </div>
+          </motion.div>
 
-          <h2 className="jobName">{hero.job}</h2>
+          <motion.h2 className="jobName" variants={itemVariants}>
+            {hero.job}
+          </motion.h2>
 
-          <p className="litlleInfo">{hero.info}</p>
+          <motion.p className="litlleInfo" variants={itemVariants}>
+            {hero.info}
+          </motion.p>
 
           {/* Quick Tech Highlights Badge Row */}
-          <div className="hero-tech-pills">
-            <span className="tech-pill"><SiPython /> Python</span>
-            <span className="tech-pill"><SiDjango /> Django</span>
-            <span className="tech-pill"><SiReact /> React</span>
-            <span className="tech-pill"><SiNextdotjs /> Next.js</span>
-            <span className="tech-pill"><SiTypescript /> TypeScript</span>
-            <span className="tech-pill"><SiTailwindcss /> Tailwind</span>
-            <span className="tech-pill"><SiSupabase /> Supabase</span>
-            <span className="tech-pill"><SiPostgresql /> PostgreSQL</span>
-          </div>
+          <motion.div className="hero-tech-pills" variants={itemVariants}>
+            {[
+              { Icon: SiPython, label: "Python" },
+              { Icon: SiDjango, label: "Django" },
+              { Icon: SiReact, label: "React" },
+              { Icon: SiNextdotjs, label: "Next.js" },
+              { Icon: SiTypescript, label: "TypeScript" },
+              { Icon: SiTailwindcss, label: "Tailwind" },
+              { Icon: SiSupabase, label: "Supabase" },
+              { Icon: SiPostgresql, label: "PostgreSQL" },
+            ].map(({ Icon, label }) => (
+              <motion.span
+                key={label}
+                className="tech-pill"
+                whileHover={{ y: -3, scale: 1.04 }}
+                transition={{ duration: 0.2 }}
+              >
+                <Icon /> {label}
+              </motion.span>
+            ))}
+          </motion.div>
 
-          <div className="heroBtns">
-            <a href="#portfolio" className="heroBtn heroBtn-primary">
+          <motion.div className="heroBtns" variants={itemVariants}>
+            <motion.a
+              href="#portfolio"
+              className="heroBtn heroBtn-primary"
+              whileHover={{ y: -2, scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
+              transition={{ duration: 0.15 }}
+            >
               {hero.projectsBtn || t.hero.projectsBtn}{" "}
               <i className="fas fa-arrow-right" />
-            </a>
-            <a href="#contact" className="heroBtn heroBtn-secondary">
+            </motion.a>
+            <motion.a
+              href="#contact"
+              className="heroBtn heroBtn-secondary"
+              whileHover={{ y: -2, scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
+              transition={{ duration: 0.15 }}
+            >
               {hero.contactBtn || t.hero.contactBtn}{" "}
               <LuSend />
-            </a>
-          </div>
+            </motion.a>
+          </motion.div>
 
-          <div className="hero-stats">
+          <motion.div className="hero-stats" variants={itemVariants}>
             {heroStats.map((s, i) => (
-              <div key={`${s.n}-${s.l}-${i}`} className="stat-chip">
+              <motion.div
+                key={`${s.n}-${s.l}-${i}`}
+                className="stat-chip"
+                whileHover={{ y: -3 }}
+                transition={{ duration: 0.2 }}
+              >
                 <strong>{s.n}</strong>
                 <span>{s.l}</span>
-              </div>
+              </motion.div>
             ))}
-          </div>
-        </div>
+          </motion.div>
+        </motion.div>
       </section>
 
       <main>
         {/* SERVICES SECTION */}
         <section id="services" className="servicesSection">
           <div className="container">
-            <div className="condition">
-              <p>{servicesBlock.badge || t.services.badge}</p>
-            </div>
+            <motion.div
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, amount: 0.2 }}
+              variants={sectionHeaderVariants}
+            >
+              <div className="condition">
+                <p>{servicesBlock.badge || t.services.badge}</p>
+              </div>
 
-            <h2 className="sectionTitle">{servicesBlock.title || t.services.title}</h2>
-            <p className="sectionLead">{servicesBlock.lead || t.services.lead}</p>
+              <h2 className="sectionTitle">{servicesBlock.title || t.services.title}</h2>
+              <p className="sectionLead">{servicesBlock.lead || t.services.lead}</p>
+            </motion.div>
 
-            <div className="servicesGrid">
+            <motion.div
+              className="servicesGrid"
+              variants={containerVariants}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, amount: 0.15 }}
+            >
               {(servicesBlock.items || t.services.items || []).map((srv, idx) => (
-                <div key={srv.title} className="service-card-cell">
+                <motion.div
+                  key={srv.title}
+                  className="service-card-cell"
+                  variants={itemVariants}
+                  whileHover={{ y: -5 }}
+                  transition={{ duration: 0.2 }}
+                >
                   <Glass className="service-card" borderRadius={16}>
                     <div className="service-card-inner">
                       <div className="service-icon-badge">
@@ -287,27 +381,46 @@ function Home() {
                       <p>{srv.desc}</p>
                     </div>
                   </Glass>
-                </div>
+                </motion.div>
               ))}
-            </div>
+            </motion.div>
           </div>
         </section>
 
         {/* TECH STACK SECTION */}
         <section id="tech-stack" className="techStackSection">
           <div className="container">
-            <div className="condition">
-              <p>{t.techStack.badge}</p>
-            </div>
+            <motion.div
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, amount: 0.2 }}
+              variants={sectionHeaderVariants}
+            >
+              <div className="condition">
+                <p>{t.techStack.badge}</p>
+              </div>
 
-            <h2 className="sectionTitle">{t.techStack.title}</h2>
-            <p className="sectionLead">{t.techStack.lead}</p>
+              <h2 className="sectionTitle">{t.techStack.title}</h2>
+              <p className="sectionLead">{t.techStack.lead}</p>
+            </motion.div>
 
-            <div className="techStackGrid">
+            <motion.div
+              className="techStackGrid"
+              variants={containerVariants}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, amount: 0.15 }}
+            >
               {techCategories.map((cat) => {
                 const CatIcon = cat.icon;
                 return (
-                  <div key={cat.key} className="techCategoryCard">
+                  <motion.div
+                    key={cat.key}
+                    className="techCategoryCard"
+                    variants={itemVariants}
+                    whileHover={{ y: -4 }}
+                    transition={{ duration: 0.2 }}
+                  >
                     <Glass className="tech-card-glass" borderRadius={16}>
                       <div className="techCategoryInner">
                         <div className="techCategoryHeader">
@@ -321,7 +434,12 @@ function Home() {
                           {cat.items.map((it) => {
                             const ItemIcon = it.Icon;
                             return (
-                              <div className="techItemRow" key={it.name}>
+                              <motion.div
+                                className="techItemRow"
+                                key={it.name}
+                                whileHover={{ x: 4 }}
+                                transition={{ duration: 0.15 }}
+                              >
                                 <div className="techItemLeft">
                                   <span className="techItemIcon" style={{ color: it.color }}>
                                     <ItemIcon />
@@ -329,23 +447,29 @@ function Home() {
                                   <span className="techItemName">{it.name}</span>
                                 </div>
                                 <span className="techItemTag">{it.tag}</span>
-                              </div>
+                              </motion.div>
                             );
                           })}
                         </div>
                       </div>
                     </Glass>
-                  </div>
+                  </motion.div>
                 );
               })}
-            </div>
+            </motion.div>
           </div>
         </section>
 
         {/* ABOUT SECTION */}
         <section id="aboutSection" className="aboutSection">
           <div className="container about-grid">
-            <div className="about-visual">
+            <motion.div
+              className="about-visual"
+              initial={{ opacity: 0, scale: 0.95 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.6, ease }}
+            >
               <Glass className="about-card-glass" borderRadius={16}>
                 <div className="about-card about-card-inner">
                   <div className="about-brand-logo">
@@ -363,9 +487,15 @@ function Home() {
                   </div>
                 </div>
               </Glass>
-            </div>
+            </motion.div>
 
-            <div className="about-content">
+            <motion.div
+              className="about-content"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.6, delay: 0.1, ease }}
+            >
               <div className="condition">
                 <p>{about.badge || t.about.badge}</p>
               </div>
@@ -377,31 +507,55 @@ function Home() {
 
               <div className="about-highlights-grid">
                 {(about.highlights || t.about.highlights || []).map((hl) => (
-                  <div key={hl.title} className="highlight-card">
+                  <motion.div
+                    key={hl.title}
+                    className="highlight-card"
+                    whileHover={{ y: -2 }}
+                    transition={{ duration: 0.15 }}
+                  >
                     <h4>
                       <LuSparkles className="highlight-icon" /> {hl.title}
                     </h4>
                     <p>{hl.desc}</p>
-                  </div>
+                  </motion.div>
                 ))}
               </div>
-            </div>
+            </motion.div>
           </div>
         </section>
 
         {/* TEAM MEMBERS SECTION */}
         <section id="team" className="teamSection">
           <div className="container">
-            <div className="condition">
-              <p>{teamBlock.badge || t.team.badge}</p>
-            </div>
+            <motion.div
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, amount: 0.2 }}
+              variants={sectionHeaderVariants}
+            >
+              <div className="condition">
+                <p>{teamBlock.badge || t.team.badge}</p>
+              </div>
 
-            <h2 className="sectionTitle">{teamBlock.title || t.team.title}</h2>
-            <p className="sectionLead">{teamBlock.lead || t.team.lead}</p>
+              <h2 className="sectionTitle">{teamBlock.title || t.team.title}</h2>
+              <p className="sectionLead">{teamBlock.lead || t.team.lead}</p>
+            </motion.div>
 
-            <div className="teamGrid">
+            <motion.div
+              className="teamGrid"
+              variants={containerVariants}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, amount: 0.15 }}
+            >
               {(teamBlock.members || t.team.members || []).map((member) => (
-                <div key={member.name} className="team-card-cell">
+                <motion.div
+                  key={member.name}
+                  className="team-card-cell"
+                  variants={itemVariants}
+                  whileHover={{ y: -5 }}
+                  transition={{ duration: 0.2 }}
+                >
                   <Glass className="team-card-glass" borderRadius={16}>
                     <div className="team-card-inner">
                       <div className="team-avatar-badge">
@@ -414,51 +568,66 @@ function Home() {
 
                       <div className="team-social-links">
                         {member.github && (
-                          <a
+                          <motion.a
                             href={member.github}
                             target="_blank"
                             rel="noreferrer"
                             className="team-icon-link"
                             aria-label="GitHub"
+                            whileHover={{ scale: 1.1, y: -2 }}
+                            whileTap={{ scale: 0.95 }}
                           >
                             <LuGithub />
-                          </a>
+                          </motion.a>
                         )}
                         {member.telegram && (
-                          <a
+                          <motion.a
                             href={member.telegram}
                             target="_blank"
                             rel="noreferrer"
                             className="team-icon-link"
                             aria-label="Telegram"
+                            whileHover={{ scale: 1.1, y: -2 }}
+                            whileTap={{ scale: 0.95 }}
                           >
                             <FaTelegramPlane />
-                          </a>
+                          </motion.a>
                         )}
                       </div>
                     </div>
                   </Glass>
-                </div>
+                </motion.div>
               ))}
-            </div>
+            </motion.div>
           </div>
         </section>
 
         {/* EXPERIENCE / MILESTONES SECTION */}
         <section id="experience" className="experienceSection">
           <div className="container">
-            <div className="condition">
-              <p>{experienceBlock.badge || t.experience.badge}</p>
-            </div>
+            <motion.div
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, amount: 0.2 }}
+              variants={sectionHeaderVariants}
+            >
+              <div className="condition">
+                <p>{experienceBlock.badge || t.experience.badge}</p>
+              </div>
 
-            <h2 className="sectionTitle">{experienceBlock.title || t.experience.title}</h2>
+              <h2 className="sectionTitle">{experienceBlock.title || t.experience.title}</h2>
+            </motion.div>
 
             <div className="timeline">
               <div className="timeline-line" />
               {(experienceBlock.items || []).map((exp, i) => (
-                <article
+                <motion.article
                   key={`${exp.role}-${i}`}
                   className={`timeline-item ${i % 2 === 0 ? "left" : "right"}`}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.3 }}
+                  transition={{ duration: 0.55, delay: i * 0.1, ease }}
                 >
                   <div className="timeline-dot" />
                   <Glass className="timeline-card-glass" borderRadius={16}>
@@ -473,7 +642,7 @@ function Home() {
                       </ul>
                     </div>
                   </Glass>
-                </article>
+                </motion.article>
               ))}
             </div>
           </div>
@@ -482,12 +651,19 @@ function Home() {
         {/* PORTFOLIO / CASE STUDIES SECTION */}
         <section id="portfolio" className="portfolioSection">
           <div className="container">
-            <div className="condition">
-              <p>{portfolioMeta.badge || t.portfolio.badge}</p>
-            </div>
+            <motion.div
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, amount: 0.2 }}
+              variants={sectionHeaderVariants}
+            >
+              <div className="condition">
+                <p>{portfolioMeta.badge || t.portfolio.badge}</p>
+              </div>
 
-            <h2 className="sectionTitle">{portfolioMeta.title || t.portfolio.title}</h2>
-            <p className="projectInfo lead">{portfolioMeta.lead || t.portfolio.lead}</p>
+              <h2 className="sectionTitle">{portfolioMeta.title || t.portfolio.title}</h2>
+              <p className="projectInfo lead">{portfolioMeta.lead || t.portfolio.lead}</p>
+            </motion.div>
 
             <div className="tabs-wrap">
               <Tabs
@@ -503,7 +679,13 @@ function Home() {
               </Tabs>
             </div>
 
-            <div className="porfolioBlock">
+            <motion.div
+              className="porfolioBlock"
+              variants={containerVariants}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, amount: 0.1 }}
+            >
               {projectsLoading && <PortfolioSkeleton count={3} />}
               {!projectsLoading && filteredProjects.length === 0 && (
                 <p className="projectInfo lead" style={{ width: "100%" }}>
@@ -512,7 +694,13 @@ function Home() {
               )}
               {!projectsLoading &&
                 filteredProjects.map((item) => (
-                  <div key={item.id} className="portfolio-cell">
+                  <motion.div
+                    key={item.id}
+                    className="portfolio-cell"
+                    variants={itemVariants}
+                    whileHover={{ y: -5 }}
+                    transition={{ duration: 0.2 }}
+                  >
                     <Glass className="portfolio-card-glass" borderRadius={16}>
                       <article className="portfolioBox portfolioBox-inner">
                         <Link
@@ -558,50 +746,65 @@ function Home() {
                               {t.projectPage.details}
                             </Link>
                             {item.live && (
-                              <a
+                              <motion.a
                                 href={item.live}
                                 target="_blank"
                                 rel="noreferrer"
                                 className="liveLink"
+                                whileHover={{ scale: 1.04 }}
+                                whileTap={{ scale: 0.96 }}
                               >
                                 <LuExternalLink />
                                 <span>Live Demo</span>
-                              </a>
+                              </motion.a>
                             )}
                           </div>
                         </div>
                       </article>
                     </Glass>
-                  </div>
+                  </motion.div>
                 ))}
-            </div>
+            </motion.div>
           </div>
         </section>
 
         {/* CONTACT SECTION */}
         <section id="contact" className="contactSection">
           <div className="container">
-            <div className="condition">
-              <p>{contactMeta.badge || t.contact.badge}</p>
-            </div>
+            <motion.div
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, amount: 0.2 }}
+              variants={sectionHeaderVariants}
+            >
+              <div className="condition">
+                <p>{contactMeta.badge || t.contact.badge}</p>
+              </div>
 
-            <h2 className="sectionTitle">{contactMeta.title || t.contact.title}</h2>
-            <p className="contact-lead">{contactMeta.lead || t.contact.lead}</p>
+              <h2 className="sectionTitle">{contactMeta.title || t.contact.title}</h2>
+              <p className="contact-lead">{contactMeta.lead || t.contact.lead}</p>
+            </motion.div>
 
-            <div className="contact-links">
-              <a href={`mailto:${EMAIL}`}>
+            <motion.div
+              className="contact-links"
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.3 }}
+              transition={{ duration: 0.55, ease }}
+            >
+              <motion.a href={`mailto:${EMAIL}`} whileHover={{ y: -2 }}>
                 <HiOutlineMail className="contact-link-icon" /> {EMAIL}
-              </a>
-              <a href={`tel:${PHONE}`}>
+              </motion.a>
+              <motion.a href={`tel:${PHONE}`} whileHover={{ y: -2 }}>
                 <FaBolt className="contact-link-icon" /> {PHONE_DISPLAY}
-              </a>
-              <a href={TELEGRAM_URL} target="_blank" rel="noreferrer">
+              </motion.a>
+              <motion.a href={TELEGRAM_URL} target="_blank" rel="noreferrer" whileHover={{ y: -2 }}>
                 <FaTelegramPlane className="contact-link-icon" /> t.me/innovex_team
-              </a>
-              <a href={GITHUB_URL} target="_blank" rel="noreferrer">
+              </motion.a>
+              <motion.a href={GITHUB_URL} target="_blank" rel="noreferrer" whileHover={{ y: -2 }}>
                 <FaGithub className="contact-link-icon" /> github.com/{GITHUB_HANDLE}
-              </a>
-            </div>
+              </motion.a>
+            </motion.div>
 
             <ContactForm />
           </div>

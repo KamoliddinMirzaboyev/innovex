@@ -4,6 +4,7 @@ import { Link, useLocation } from "react-router-dom";
 import { LuGithub, LuMoon, LuSun } from "react-icons/lu";
 import { FaTelegramPlane } from "react-icons/fa";
 import { HiOutlineMail } from "react-icons/hi";
+import { motion, AnimatePresence } from "framer-motion";
 import { useLang } from "../../i18n/LanguageContext";
 import { useTheme } from "../../theme/ThemeContext";
 import {
@@ -50,13 +51,20 @@ function Navbar() {
   }, []);
 
   return (
-    <nav className={scrolled ? "scrolled" : ""}>
+    <motion.nav
+      className={scrolled ? "scrolled" : ""}
+      initial={{ y: -20, opacity: 0 }}
+      animate={{ y: 0, opacity: 1 }}
+      transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+    >
       <div className="container">
         <Link to="/" className="logo" aria-label="INNOVEX TEAM">
-          <img
+          <motion.img
             src={isDark ? "/innovex-logo-dark.png" : "/innovex-logo-light.png"}
             alt="INNOVEX TEAM"
             className="logo-brand-img"
+            whileHover={{ scale: 1.03 }}
+            transition={{ duration: 0.15 }}
           />
         </Link>
 
@@ -75,15 +83,16 @@ function Navbar() {
         </div>
 
         <div className="nav-right">
-          <button
+          <motion.button
             type="button"
             className="theme-toggle"
             onClick={toggleTheme}
             aria-label={isDark ? "Light mode" : "Dark mode"}
             title={isDark ? "Light mode" : "Dark mode"}
+            whileTap={{ scale: 0.9 }}
           >
             {isDark ? <LuSun /> : <LuMoon />}
-          </button>
+          </motion.button>
 
           <div className="lang-switch" role="group" aria-label="Language">
             {locales.map((code) => (
@@ -100,7 +109,7 @@ function Navbar() {
 
           <div className="navBtns">
             {socials.map((btn) => (
-              <a
+              <motion.a
                 key={btn.tooltip}
                 href={btn.href}
                 target={btn.href.startsWith("http") ? "_blank" : undefined}
@@ -108,9 +117,11 @@ function Navbar() {
                 className="navBtn"
                 aria-label={btn.tooltip}
                 title={btn.tooltip}
+                whileHover={{ y: -2 }}
+                whileTap={{ scale: 0.95 }}
               >
                 {btn.icon}
-              </a>
+              </motion.a>
             ))}
           </div>
 
@@ -126,34 +137,42 @@ function Navbar() {
       </div>
 
       {/* Mobile Drawer */}
-      {mobileMenuOpen && (
-        <div className="mobile-menu-drawer">
-          <div className="mobile-links-grid">
-            {links.map((item) =>
-              item.type === "route" ? (
-                <Link
-                  key={item.to + item.label}
-                  to={item.to}
-                  className="mobile-a"
-                  onClick={() => setMobileMenuOpen(false)}
-                >
-                  {item.label}
-                </Link>
-              ) : (
-                <a
-                  key={item.to + item.label}
-                  href={item.to}
-                  className="mobile-a"
-                  onClick={() => setMobileMenuOpen(false)}
-                >
-                  {item.label}
-                </a>
-              )
-            )}
-          </div>
-        </div>
-      )}
-    </nav>
+      <AnimatePresence>
+        {mobileMenuOpen && (
+          <motion.div
+            className="mobile-menu-drawer"
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto" }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.25 }}
+          >
+            <div className="mobile-links-grid">
+              {links.map((item) =>
+                item.type === "route" ? (
+                  <Link
+                    key={item.to + item.label}
+                    to={item.to}
+                    className="mobile-a"
+                    onClick={() => setMobileMenuOpen(false)}
+                  >
+                    {item.label}
+                  </Link>
+                ) : (
+                  <a
+                    key={item.to + item.label}
+                    href={item.to}
+                    className="mobile-a"
+                    onClick={() => setMobileMenuOpen(false)}
+                  >
+                    {item.label}
+                  </a>
+                )
+              )}
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </motion.nav>
   );
 }
 
