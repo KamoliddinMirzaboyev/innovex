@@ -1,0 +1,62 @@
+.lg-host.glass-panel,
+.glass-panel {
+  position: relative;
+  width: 100%;
+  display: block;
+  box-sizing: border-box;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  box-shadow: var(--card-shadow);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.lg-host.glass-panel:hover,
+.glass-panel:hover {
+  border-color: var(--border-strong);
+  box-shadow: var(--card-shadow-hover);
+}
+
+.glass-panel-shine {
+  display: none;
+}
+
+.lg-content {
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  position: relative;
+  color: var(--text);
+}
+
+.lg-about {
+  width: 100%;
+  max-width: 320px;
+  margin: 0 auto;
+}
+
+.lg-portfolio {
+  width: 100%;
+  height: 100%;
+}
+
+.lg-portfolio .lg-content {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border-radius: inherit;
+}
+
+.lg-form {
+  width: 100%;
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.lg-form .lg-content {
+  padding: 32px 28px;
+}
+
+.lg-card .lg-content {
+  padding: 24px;
+}

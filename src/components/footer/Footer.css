@@ -1,0 +1,132 @@
+footer {
+  border-top: 1px solid var(--border);
+  padding: 48px 0 28px;
+  background: var(--nav-bg);
+  backdrop-filter: blur(22px) saturate(180%);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  position: relative;
+  z-index: 1;
+  transition: background 0.35s ease, border-color 0.35s ease;
+}
+
+html[data-theme="light"] footer {
+  background: rgba(255, 255, 255, 0.7);
+  border-top-color: rgba(60, 60, 67, 0.1);
+}
+
+footer .footer-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--text);
+  gap: 28px;
+  flex-wrap: wrap;
+}
+
+.footer-logo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.footer-logo-img {
+  height: 38px;
+  width: auto;
+  display: block;
+}
+
+.footerDesc {
+  color: var(--text-secondary);
+  font-size: 13.5px;
+  max-width: 320px;
+  line-height: 1.5;
+}
+
+.footerCopy {
+  color: var(--text-tertiary);
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+footer .footer-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+footer .footer-nav-links a {
+  color: var(--text-secondary);
+  font-size: 13.5px;
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+
+footer .footer-nav-links a:hover {
+  color: #00F2FE;
+}
+
+footer .footer-socials {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+footer .navBtn {
+  border: 1px solid var(--border);
+  background: var(--glass-fill);
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+footer .navBtn:hover {
+  background: rgba(0, 242, 254, 0.15);
+  border-color: rgba(0, 242, 254, 0.4);
+  transform: translateY(-2px);
+}
+
+footer .navBtn svg {
+  color: var(--text-secondary);
+  font-size: 16px;
+}
+
+footer .navBtn:hover svg {
+  color: #00F2FE;
+}
+
+.powered {
+  width: 100%;
+  text-align: center;
+  padding-top: 24px;
+  margin-top: 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  color: var(--text-tertiary);
+  font-size: 12px;
+  user-select: none;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.powered:hover {
+  color: #00F2FE;
+}
+
+@media (max-width: 768px) {
+  footer .footer-top {
+    flex-direction: column;
+    text-align: center;
+    align-items: center;
+  }
+  .footer-logo {
+    align-items: center;
+  }
+  footer .footer-nav-links {
+    justify-content: center;
+  }
+}
